@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Viralyz.AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --card: #131313;
+      --card-h: #181818;
+      --border: #202020;
+      --border-h: #303030;
+      --green: #22c55e;
+      --green-d: #16a34a;
+      --green-glow: rgba(34,197,94,0.12);
+      --orange: #f59e0b;
+      --orange-glow: rgba(245,158,11,0.12);
+      --txt: #ffffff;
+      --txt2: #9ca3af;
+      --txt3: #4b5563;
+      --rad: 18px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 70px;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+      background: rgba(10,10,10,.94);
+      backdrop-filter: blur(20px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 20px; font-weight: 900; letter-spacing: -0.5px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .logo-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .logo-text { color: var(--txt); }
+    .logo-text span { color: var(--green); }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--txt2); text-decoration: none;
+      font-size: 14px; font-weight: 500; transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--txt); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn-signin {
+      color: var(--txt2); text-decoration: none; font-size: 14px; font-weight: 600;
+      padding: 8px 18px; border-radius: 9px; border: 1px solid var(--border-h);
+      transition: all .2s; background: transparent;
+    }
+    .btn-signin:hover { color: var(--txt); background: var(--card); }
+
+    .btn-getstarted {
+      background: var(--green); color: #000; text-decoration: none;
+      font-size: 14px; font-weight: 800; padding: 8px 20px;
+      border-radius: 9px; transition: all .2s;
+    }
+    .btn-getstarted:hover { background: var(--green-d); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero { text-align: center; padding: 64px 24px 40px; }
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 48px); font-weight: 900;
+      letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px;
+    }
+    .hero p { font-size: 16px; color: var(--txt2); max-width: 440px; margin: 0 auto 36px; }
+
+    /* ── BILLING TOGGLE ── */
+    .toggle-wrap {
+      display: flex; align-items: center; justify-content: center; margin-bottom: 52px;
+    }
+    .toggle-pill {
+      display: inline-flex; background: var(--card); border: 1px solid var(--border-h);
+      border-radius: 100px; padding: 4px;
+    }
+    .tog {
+      padding: 9px 24px; border-radius: 100px; cursor: pointer;
+      font-size: 14px; font-weight: 700; color: var(--txt2);
+      display: flex; align-items: center; gap: 8px; transition: all .2s;
+      user-select: none;
+    }
+    .tog.active { background: var(--txt); color: #000; }
+    .off-tag {
+      background: var(--green); color: #000;
+      font-size: 10px; font-weight: 900; padding: 2px 7px;
+      border-radius: 100px; letter-spacing: .3px;
+    }
+
+    /* ── PLANS GRID ── */
+    .plans-wrap { padding: 0 24px 100px; }
+    .plans-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; max-width: 1060px; margin: 0 auto;
+    }
+
+    /* ── PLAN CARD ── */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--rad); padding: 28px;
+      display: flex; flex-direction: column; position: relative;
+      transition: all .3s;
+    }
+    .card:hover {
+      border-color: var(--border-h); transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+    .card.featured {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green), 0 20px 60px var(--green-glow);
+    }
+    .card.featured:hover {
+      box-shadow: 0 0 0 1px var(--green), 0 28px 80px rgba(34,197,94,.2);
+    }
+
+    /* Most Popular Banner */
+    .pop-banner {
+      position: absolute; top: -1px; left: -1px; right: -1px;
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      border-radius: var(--rad) var(--rad) 0 0;
+      padding: 9px; text-align: center;
+      font-size: 12px; font-weight: 800; letter-spacing: 1px;
+      color: #000; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .card.featured .card-body { margin-top: 38px; }
+
+    /* 50% OFF pill */
+    .off-pill {
+      display: inline-block; background: var(--green); color: #000;
+      font-size: 11px; font-weight: 900; padding: 4px 10px;
+      border-radius: 6px; margin-bottom: 14px; letter-spacing: .3px;
+    }
+
+    .plan-name {
+      font-size: 22px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 6px;
+    }
+    .plan-tag { font-size: 13px; color: var(--txt2); margin-bottom: 22px; line-height: 1.5; }
+
+    /* Price */
+    .price-old {
+      font-size: 15px; color: var(--txt3);
+      text-decoration: line-through; margin-bottom: 2px;
+    }
+    .price-row { display: flex; align-items: flex-end; gap: 3px; margin-bottom: 3px; }
+    .price-sym { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .price-num { font-size: 46px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+    .price-num.green { color: var(--green); }
+    .price-period { font-size: 13px; color: var(--txt2); margin-bottom: 2px; }
+    .price-mo { font-size: 12px; color: var(--txt3); }
+
+    /* CTA */
+    .btn-cta {
+      display: block; width: 100%; padding: 13px;
+      border-radius: 11px; font-size: 14px; font-weight: 800;
+      cursor: pointer; border: none; transition: all .2s;
+      text-align: center; margin-top: 20px;
+      font-family: inherit; text-decoration: none;
+    }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--border-h); color: var(--txt);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.05); border-color: #444; }
+    .btn-green-solid { background: var(--green); color: #000; }
+    .btn-green-solid:hover { background: var(--green-d); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(34,197,94,.3); }
+    .btn-green-outline { background: transparent; border: 1px solid var(--green); color: var(--green); }
+    .btn-green-outline:hover { background: var(--green-glow); transform: translateY(-2px); }
+
+    .save-note { text-align: center; font-size: 12px; color: var(--txt3); margin-top: 8px; }
+    .save-note.good { color: var(--green); }
+
+    /* Features */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+    .feat-section-lbl {
+      font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--txt3); margin-bottom: 14px;
+    }
+    .feat {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: 13px; margin-bottom: 9px; color: var(--txt2); line-height: 1.4;
+    }
+    .feat.on { color: var(--txt); }
+    .ck {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(34,197,94,.12); color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 900; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* Discount ribbon on card */
+    .disc-ribbon {
+      display: none; position: absolute; top: 12px; right: 12px;
+      background: var(--green); color: #000;
+      font-size: 10px; font-weight: 900; padding: 3px 9px;
+      border-radius: 6px; letter-spacing: .3px; z-index: 2;
+    }
+    .disc-ribbon.show { display: block; }
+
+    /* ── POPUP ── */
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.88);
+      backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center;
+      z-index: 9999; animation: fIn .3s ease;
+    }
+    .overlay.open { display: flex; }
+    @keyframes fIn { from{opacity:0} to{opacity:1} }
+
+    .popup {
+      background: #141414; border: 1px solid #2a2a2a; border-radius: 24px;
+      padding: 44px 38px; max-width: 460px; width: 92%;
+      text-align: center; position: relative;
+      animation: pUp .4s cubic-bezier(.16,1,.3,1);
+      box-shadow: 0 40px 100px rgba(0,0,0,.9);
+    }
+    @keyframes pUp {
+      from{opacity:0;transform:translateY(28px) scale(.95)}
+      to{opacity:1;transform:none}
+    }
+
+    .pop-x {
+      position: absolute; top: 14px; right: 14px;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid #333; background: #1e1e1e; color: var(--txt2);
+      font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s; line-height: 1;
+    }
+    .pop-x:hover { background: #2a2a2a; color: var(--txt); }
+
+    .pop-emoji { font-size: 50px; margin-bottom: 16px; display: block; }
+    .pop-h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .pop-h2 { font-size: 28px; font-weight: 900; letter-spacing: -1px; margin-bottom: 12px; }
+    .pop-h2 .hi { color: var(--green); }
+
+    .pop-desc { font-size: 14px; color: var(--txt2); line-height: 1.65; margin-bottom: 24px; }
+
+    .timer-box {
+      background: rgba(34,197,94,.07); border: 1px solid rgba(34,197,94,.18);
+      border-radius: 14px; padding: 18px 20px; margin-bottom: 20px;
+    }
+    .timer-lbl {
+      font-size: 11px; font-weight: 700; color: var(--green);
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px;
+    }
+    .timer-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .timer-unit { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .timer-num { font-size: 48px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+    .timer-unit-lbl { font-size: 10px; color: var(--txt2); text-transform: uppercase; letter-spacing: 1px; }
+    .timer-sep {
+      font-size: 36px; font-weight: 900; color: var(--green);
+      margin-bottom: 16px; animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .btn-pop {
+      display: block; width: 100%; padding: 15px;
+      background: var(--green); color: #000;
+      font-size: 16px; font-weight: 900; border: none; border-radius: 12px;
+      cursor: pointer; transition: all .2s; font-family: inherit;
+    }
+    .btn-pop:hover { background: var(--green-d); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(34,197,94,.35); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; top: 80px; right: 24px;
+      background: var(--green); color: #000;
+      padding: 12px 20px; border-radius: 12px;
+      font-weight: 800; font-size: 14px; z-index: 500;
+      display: none; animation: sIn .4s ease;
+      box-shadow: 0 8px 24px rgba(34,197,94,.4);
+    }
+    @keyframes sIn { from{opacity:0;transform:translateX(80px)} to{opacity:1;transform:none} }
+
+    @media(max-width:900px) {
+      .plans-grid { grid-template-columns: 1fr; max-width: 400px; }
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+    }
+    @media(max-width:560px) {
+      .hero { padding: 48px 20px 32px; }
+      .popup { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">Viralyz<span>.AI</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Showcase</a></li>
+    <li><a href="#">Features</a></li>
+    <li><a href="#" class="active">Pricing</a></li>
+    <li><a href="#">FAQ</a></li>
+    <li><a href="#">Reviews</a></li>
+    <li><a href="#">Contact Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="login.html" class="btn-signin" onclick="flagLogin()">Sign In</a>
+    <a href="login.html" class="btn-getstarted" onclick="flagLogin()">Get Started</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <h1>Choose Your Creator Plan</h1>
+  <p>The complete AI toolkit for short-form creators. Go viral faster.</p>
+</section>
+
+<!-- ═══ BILLING TOGGLE ═══ -->
+<div class="toggle-wrap">
+  <div class="toggle-pill">
+    <div class="tog" id="tog-m" onclick="setBilling('monthly')">Monthly</div>
+    <div class="tog active" id="tog-y" onclick="setBilling('yearly')">
+      Yearly <span class="off-tag">50% OFF</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PLANS ═══ -->
+<div class="plans-wrap">
+  <div class="plans-grid">
+
+    <!-- ─ LITE ─ -->
+    <div class="card" id="card-lite">
+      <div class="disc-ribbon" id="rib-lite">30% OFF!</div>
+      <div class="card-body">
+        <div class="off-pill" id="pill-lite">50% OFF</div>
+        <div class="plan-name">Lite</div>
+        <div class="plan-tag">Perfect for getting started with automation</div>
+
+        <div class="price-old" id="old-lite">₹9,588/yr</div>
+        <div class="price-row">
+          <span class="price-sym">₹</span>
+          <span class="price-num" id="pn-lite">4,799</span>
+        </div>
+        <div class="price-period" id="pp-lite">/yr</div>
+        <div class="price-mo" id="pm-lite">≈ ₹399.92/mo</div>
+
+        <button class="btn-cta btn-outline" id="cta-lite" onclick="handleSubscribe('Lite', 4799)">
+          ✦ Sign In to Subscribe →
+        </button>
+        <div class="save-note good" id="sn-lite">Save ₹4,789 vs monthly</div>
+
+        <hr class="divider" />
+        <div class="feat-section-lbl">What's included</div>
+        <div class="feat on"><span class="ck">✓</span>Monthly access</div>
+        <div class="feat on"><span class="ck">✓</span>1 Project</div>
+        <div class="feat on"><span class="ck">✓</span>Auto DM Feature — Unlimited</div>
+        <div class="feat on"><span class="ck">✓</span>25 Scripts Enhancer</div>
+        <div class="feat on"><span class="ck">✓</span>25 Video analysis</div>
+        <div class="feat on"><span class="ck">✓</span>25 SEO generator</div>
+        <div class="feat on"><span class="ck">✓</span>10 Thumbnail generator</div>
+        <div class="feat on"><span class="ck">✓</span>25 Caption Generator</div>
+        <div class="feat on"><span class="ck">✓</span>25 Content Planner</div>
+        <div class="feat on"><span class="ck">✓</span>Track up to 15 competitors/project</div>
+        <div class="feat on"><span class="ck">✓</span>Competitor tracking every 24 hrs</div>
+        <div class="feat on"><span class="ck">✓</span>Profile tracking every 24 hrs</div>
+        <hr class="divider" />
+        <div class="feat-section-lbl">Additional Features</div>
+        <div class="feat on"><span class="ck">✓</span>Bio Store</div>
+        <div class="feat on"><span class="ck">✓</span>Weekly Content Planner</div>
+      </div>
+    </div>
+
+    <!-- ─ CREATOR GROWTH (FEATURED) ─ -->
+    <div class="card featured" id="card-growth">
+      <div class="pop-banner">⭐ Most Popular</div>
+      <div class="disc-ribbon" id="rib-growth">30% OFF!</div>
+      <div class="card-body">
+        <div class="off-pill" id="pill-growth">50% OFF</div>
+        <div class="plan-name">Creator Growth</div>
+        <div class="plan-tag">For growing content creators — most popular</div>
+
+        <div class="price-old" id="old-growth">₹14,388/yr</div>
+        <div class="price-row">
+          <span class="price-sym">₹</span>
+          <span class="price-num green" id="pn-growth">8,599</span>
+        </div>
+        <div class="price-period" id="pp-growth">/yr</div>
+        <div class="price-mo" id="pm-growth">≈ ₹716.58/mo</div>
+
+        <button class="btn-cta btn-green-solid" id="cta-growth" onclick="handleSubscribe('Creator Growth', 8599)">
+          ✦ Sign In to Subscribe →
+        </button>
+        <div class="save-note good" id="sn-growth">Save ₹5,789 vs monthly</div>
+
+        <hr class="divider" />
+        <div class="feat-section-lbl">What's included</div>
+        <div class="feat on"><span class="ck">✓</span>Monthly access</div>
+        <div class="feat on"><span class="ck">✓</span>1 Project</div>
+        <div class="feat on"><span class="ck">✓</span>Auto DM Feature — Unlimited</div>
+        <div class="feat on"><span class="ck">✓</span>50 Scripts Enhancer</div>
+        <div class="feat on"><span class="ck">✓</span>50 Video analysis</div>
+        <div class="feat on"><span class="ck">✓</span>50 SEO generator</div>
+        <div class="feat on"><span class="ck">✓</span>20 Thumbnail generator</div>
+        <div class="feat on"><span class="ck">✓</span>50 Caption Generator</div>
+        <div class="feat on"><span class="ck">✓</span>50 Content Planner</div>
+        <div class="feat on"><span class="ck">✓</span>Track up to 30 competitors/project</div>
+        <div class="feat on"><span class="ck">✓</span>Competitor tracking every 12 hrs</div>
+        <div class="feat on"><span class="ck">✓</span>Profile tracking every 12 hrs</div>
+        <hr class="divider" />
+        <div class="feat-section-lbl">Additional Features</div>
+        <div class="feat on"><span class="ck">✓</span>Bio Store</div>
+        <div class="feat on"><span class="ck">✓</span>Weekly Content Planner</div>
+      </div>
+    </div>
+
+    <!-- ─ CREATOR PRO ─ -->
+    <div class="card" id="card-pro">
+      <div class="disc-ribbon" id="rib-pro">30% OFF!</div>
+      <div class="card-body">
+        <div class="off-pill" id="pill-pro">50% OFF</div>
+        <div class="plan-name">Creator Pro</div>
+        <div class="plan-tag">For professional creators &amp; teams</div>
+
+        <div class="price-old" id="old-pro">₹23,988/yr</div>
+        <div class="price-row">
+          <span class="price-sym">₹</span>
+          <span class="price-num" id="pn-pro">15,599</span>
+        </div>
+        <div class="price-period" id="pp-pro">/yr</div>
+        <div class="price-mo" id="pm-pro">≈ ₹1,299.92/mo</div>
+
+        <button class="btn-cta btn-green-outline" id="cta-pro" onclick="handleSubscribe('Creator Pro', 15599)">
+          ✦ Sign In to Subscribe →
+        </button>
+        <div class="save-note good" id="sn-pro">Save ₹8,389 vs monthly</div>
+
+        <hr class="divider" />
+        <div class="feat-section-lbl">What's included</div>
+        <div class="feat on"><span class="ck">✓</span>Monthly access</div>
+        <div class="feat on"><span class="ck">✓</span>5 Projects</div>
+        <div class="feat on"><span class="ck">✓</span>Auto DM Feature — Unlimited</div>
+        <div class="feat on"><span class="ck">✓</span>150 Scripts Enhancer</div>
+        <div class="feat on"><span class="ck">✓</span>150 Video analysis</div>
+        <div class="feat on"><span class="ck">✓</span>150 SEO generator</div>
+        <div class="feat on"><span class="ck">✓</span>40 Thumbnail generator</div>
+        <div class="feat on"><span class="ck">✓</span>150 Caption Generator</div>
+        <div class="feat on"><span class="ck">✓</span>150 Content Planner</div>
+        <div class="feat on"><span class="ck">✓</span>Track up to 80 competitors/project</div>
+        <div class="feat on"><span class="ck">✓</span>Competitor tracking every 5 hrs</div>
+        <div class="feat on"><span class="ck">✓</span>Profile tracking every 5 hrs</div>
+        <hr class="divider" />
+        <div class="feat-section-lbl">Additional Features</div>
+        <div class="feat on"><span class="ck">✓</span>Bio Store</div>
+        <div class="feat on"><span class="ck">✓</span>Weekly Content Planner</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══ DISCOUNT POPUP ═══ -->
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <button class="pop-x" onclick="closePopup()">×</button>
+    <span class="pop-emoji" id="pop-emoji">🎁</span>
+    <div class="pop-h1">EXCLUSIVE OFFER UNLOCKED</div>
+    <div class="pop-h2">GET <span class="hi" id="pop-pct">30%</span> OFF TODAY</div>
+    <div class="pop-desc" id="pop-desc"></div>
+    <div class="timer-box">
+      <div class="timer-lbl">⏱ Offer expires in...</div>
+      <div class="timer-row">
+        <div class="timer-unit">
+          <div class="timer-num" id="t-min">10</div>
+          <div class="timer-unit-lbl">Minutes</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-unit">
+          <div class="timer-num" id="t-sec">00</div>
+          <div class="timer-unit-lbl">Seconds</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-pop" id="pop-btn" onclick="claimDiscount()">Claim 30% OFF Now</button>
+  </div>
+</div>
+
+<script>
+  // ─────────────────────────────────────────
+  // PLAN PRICES
+  // yearly = discounted annual price (shown as /yr)
+  // monthly = per-month billing
+  // ─────────────────────────────────────────
+  const YEARLY = { lite: 4799, growth: 8599, pro: 15599 };
+  const YEARLY_ORIG = { lite: 9588, growth: 14388, pro: 23988 };
+  const MONTHLY = { lite: 799, growth: 1199, pro: 1999 };
+
+  let billing = 'yearly';
+  let activeDiscount = 0; // current discount % applied to UI
+
+  function fmt(n) { return n.toLocaleString('en-IN'); }
+
+  function setBilling(m) {
+    billing = m;
+    document.getElementById('tog-m').classList.toggle('active', m === 'monthly');
+    document.getElementById('tog-y').classList.toggle('active', m === 'yearly');
+    renderPrices();
+  }
+
+  function renderPrices() {
+    const mult = 1 - activeDiscount / 100;
+
+    if (billing === 'yearly') {
+      setCard('lite',
+        '₹' + fmt(YEARLY_ORIG.lite) + '/yr',
+        fmt(Math.round(YEARLY.lite * mult)),
+        '/yr',
+        '≈ ₹' + fmt(Math.round(YEARLY.lite * mult / 12)) + '/mo',
+        activeDiscount > 0 ? 'Save ₹' + fmt(YEARLY_ORIG.lite - Math.round(YEARLY.lite * mult)) + ' vs monthly' : 'Save ₹4,789 vs monthly'
+      );
+      setCard('growth',
+        '₹' + fmt(YEARLY_ORIG.growth) + '/yr',
+        fmt(Math.round(YEARLY.growth * mult)),
+        '/yr',
+        '≈ ₹' + fmt(Math.round(YEARLY.growth * mult / 12)) + '/mo',
+        activeDiscount > 0 ? 'Save ₹' + fmt(YEARLY_ORIG.growth - Math.round(YEARLY.growth * mult)) + ' vs monthly' : 'Save ₹5,789 vs monthly'
+      );
+      setCard('pro',
+        '₹' + fmt(YEARLY_ORIG.pro) + '/yr',
+        fmt(Math.round(YEARLY.pro * mult)),
+        '/yr',
+        '≈ ₹' + fmt(Math.round(YEARLY.pro * mult / 12)) + '/mo',
+        activeDiscount > 0 ? 'Save ₹' + fmt(YEARLY_ORIG.pro - Math.round(YEARLY.pro * mult)) + ' vs monthly' : 'Save ₹8,389 vs monthly'
+      );
+    } else {
+      setCard('lite',
+        '',
+        fmt(Math.round(MONTHLY.lite * mult)),
+        '/mo', '', ''
+      );
+      setCard('growth',
+        '',
+        fmt(Math.round(MONTHLY.growth * mult)),
+        '/mo', '', ''
+      );
+      setCard('pro',
+        '',
+        fmt(Math.round(MONTHLY.pro * mult)),
+        '/mo', '', ''
+      );
+    }
+  }
+
+  function setCard(id, old, num, period, mo, note) {
+    document.getElementById('old-' + id).textContent = old;
+    document.getElementById('pn-' + id).textContent = num;
+    document.getElementById('pp-' + id).textContent = period;
+    document.getElementById('pm-' + id).textContent = mo;
+    const sn = document.getElementById('sn-' + id);
+    sn.textContent = note;
+    sn.className = 'save-note' + (note ? ' good' : '');
+  }
+
+  // ─────────────────────────────────────────
+  // NAVIGATION / TRIGGER FLAGS
+  // ─────────────────────────────────────────
+  function flagLogin() {
+    localStorage.setItem('loginAttempted', 'true');
+  }
+
+  // Called when user clicks any "Sign In to Subscribe" button
+  function handleSubscribe(plan, price) {
+    const disc = parseInt(localStorage.getItem('claimedDiscount') || '0');
+    if (disc > 0) {
+      // Discount was claimed — go to checkout
+      localStorage.setItem('checkoutAbandoned', 'true');
+      localStorage.setItem('claimed30', 'true');
+      localStorage.setItem('selectedPlan', plan);
+      localStorage.setItem('selectedPrice', price);
+      localStorage.setItem('discountApplied', disc);
+      localStorage.setItem('billing', billing);
+      window.location.href = 'checkout.html';
+    } else {
+      // Not yet signed in — go to login first
+      flagLogin();
+      localStorage.setItem('selectedPlan', plan);
+      localStorage.setItem('selectedPrice', price);
+      localStorage.setItem('billing', billing);
+      window.location.href = 'login.html';
+    }
+  }
+
+  // ─────────────────────────────────────────
+  // DISCOUNT LOGIC
+  // Chain: loginAttempted → 30%
+  //        claimed30 + checkoutAbandoned → 65%
+  // ─────────────────────────────────────────
+  const DURATION = 10 * 60 * 1000;
+  let timerRef = null;
+  let pendingDiscount = 0;
+
+  function checkTriggers() {
+    const loginAttempted   = localStorage.getItem('loginAttempted')   === 'true';
+    const checkoutAbandoned = localStorage.getItem('checkoutAbandoned') === 'true';
+    const claimed30        = localStorage.getItem('claimed30')         === 'true';
+
+    // ── Existing active discount session? ──
+    const savedPct    = parseInt(localStorage.getItem('activePct')    || '0');
+    const savedExpiry = parseInt(localStorage.getItem('activeExpiry') || '0');
+    const now = Date.now();
+
+    if (savedPct > 0 && now < savedExpiry) {
+      // Still within the timer window — re-show same popup
+      showPopup(savedPct, savedExpiry);
+      return;
+    }
+
+    // Clear stale session
+    if (savedPct > 0) {
+      localStorage.removeItem('activePct');
+      localStorage.removeItem('activeExpiry');
+    }
+
+    // ── 65%: Only if user already claimed 30% AND abandoned checkout ──
+    if (checkoutAbandoned && claimed30) {
+      localStorage.removeItem('checkoutAbandoned');
+      activate(65);
+      return;
+    }
+
+    // ── 30%: Login attempted and returned ──
+    if (loginAttempted) {
+      localStorage.removeItem('loginAttempted');
+      activate(30);
+      return;
+    }
+  }
+
+  function activate(pct) {
+    const expiry = Date.now() + DURATION;
+    localStorage.setItem('activePct', pct);
+    localStorage.setItem('activeExpiry', expiry);
+    showPopup(pct, expiry);
+  }
+
+  function showPopup(pct, expiry) {
+    pendingDiscount = pct;
+    document.getElementById('pop-pct').textContent = pct + '%';
+    document.getElementById('pop-btn').textContent = 'Claim ' + pct + '% OFF Now';
+
+    if (pct >= 65) {
+      document.getElementById('pop-emoji').textContent = '🔥';
+      document.getElementById('pop-desc').textContent =
+        'You\'ve unlocked our maximum discount of 65% OFF! Since you showed serious interest but held back, we\'re giving you our biggest offer ever. This is final — don\'t miss it!';
+    } else {
+      document.getElementById('pop-emoji').textContent = '🎁';
+      document.getElementById('pop-desc').textContent =
+        'As a thank-you for your interest in Viralyz.AI, we\'re offering you an exclusive 30% OFF on any plan. This offer is time-limited — grab it before it disappears!';
+    }
+
+    document.getElementById('overlay').classList.add('open');
+    startTimer(expiry);
+  }
+
+  function startTimer(expiry) {
+    if (timerRef) clearInterval(timerRef);
+    function tick() {
+      const left = expiry - Date.now();
+      if (left <= 0) {
+        clearInterval(timerRef);
+        closePopup();
+        localStorage.removeItem('activePct');
+        localStorage.removeItem('activeExpiry');
+        document.getElementById('t-min').textContent = '00';
+        document.getElementById('t-sec').textContent = '00';
+        return;
+      }
+      const m = Math.floor(left / 60000);
+      const s = Math.floor((left % 60000) / 1000);
+      document.getElementById('t-min').textContent = String(m).padStart(2, '0');
+      document.getElementById('t-sec').textContent = String(s).padStart(2, '0');
+    }
+    tick();
+    timerRef = setInterval(tick, 1000);
+  }
+
+  function closePopup() {
+    document.getElementById('overlay').classList.remove('open');
+    if (timerRef) clearInterval(timerRef);
+  }
+
+  function claimDiscount() {
+    const pct = pendingDiscount;
+    closePopup();
+
+    // Persist claimed discount so plan buttons go to checkout instead of login
+    localStorage.setItem('claimedDiscount', pct);
+
+    // Clear the active popup session
+    localStorage.removeItem('activePct');
+    localStorage.removeItem('activeExpiry');
+
+    // Apply to UI
+    activeDiscount = pct;
+    renderPrices();
+
+    // Update pill text
+    ['lite', 'growth', 'pro'].forEach(id => {
+      document.getElementById('pill-' + id).textContent = '50% + ' + pct + '% OFF!';
+      document.getElementById('rib-' + id).textContent = pct + '% OFF!';
+      document.getElementById('rib-' + id).classList.add('show');
+
+      // Update button text
+      const btn = document.getElementById('cta-' + id);
+      btn.textContent = '✦ Subscribe with ' + pct + '% OFF →';
+    });
+
+    showToast('🎉 ' + pct + '% discount applied to all plans!');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 4000);
+  }
+
+  // ─────────────────────────────────────────
+  // INIT
+  // ─────────────────────────────────────────
+  window.addEventListener('load', () => {
+    // Restore any previously claimed discount (e.g., from a prior visit)
+    const claimed = parseInt(localStorage.getItem('claimedDiscount') || '0');
+    if (claimed > 0) {
+      activeDiscount = claimed;
+      ['lite', 'growth', 'pro'].forEach(id => {
+        document.getElementById('pill-' + id).textContent = '50% + ' + claimed + '% OFF!';
+        document.getElementById('rib-' + id).textContent = claimed + '% OFF!';
+        document.getElementById('rib-' + id).classList.add('show');
+        document.getElementById('cta-' + id).textContent = '✦ Subscribe with ' + claimed + '% OFF →';
+      });
+    }
+
+    renderPrices();
+    setTimeout(checkTriggers, 700);
+  });
+</script>
+</body>
+</html>
